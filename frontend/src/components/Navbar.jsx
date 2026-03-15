@@ -81,75 +81,53 @@ function Navbar() {
 
 
   return (
+    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Left: Logo & Links */}
+          <div className="flex items-center gap-8">
+            <Link to="/" className="text-2xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent">
+              LuxeCart
+            </Link>
+            <div className="hidden md:flex items-center gap-6">
+              
+              <Link to="/products" className="text-slate-600 hover:text-rose-600 font-medium transition-colors">
+                 All Products
+              </Link>
+            </div>
+          </div>
 
-    <div
-      style={{
-        background: "white",
-        padding: 15,
-        display: "flex",
-        justifyContent: "space-between",
-        borderBottom: "1px solid #ddd",
-        alignItems: "center",
-      }}
-    >
+          {/* Right: Actions */}
+          <div className="flex items-center gap-6">
+            <Link to="/cart" className="relative p-2 text-slate-600 hover:text-rose-600 transition-colors">
+              <FaShoppingCart className="w-6 h-6" />
+              {count > 0 && (
+                <span className="absolute top-0 right-0 -mr-1 -mt-1 bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full ring-2 ring-white">
+                  {count}
+                </span>
+              )}
+            </Link>
 
-      {/* Left */}
-      <div style={{ display: "flex", gap: 20 }}>
-
-        <Link to="/">Home</Link>
-
-        <Link to="/products">
-          Products
-        </Link>
-
+            {token ? (
+              <button 
+                onClick={logout}
+                className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-rose-600 transition-colors"
+              >
+                Logout
+              </button>
+            ) : (
+              <Link 
+                to="/login"
+                className="px-5 py-2 text-sm font-semibold text-white bg-rose-500 rounded-full hover:bg-rose-600 transition-all shadow-md hover:shadow-rose-100"
+              >
+                Login
+              </Link>
+            )}
+          </div>
+        </div>
       </div>
-
-
-      {/* Right */}
-      <div
-        style={{
-          display: "flex",
-          gap: 20,
-          alignItems: "center",
-        }}
-      >
-
-        <Link
-          to="/cart"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 5
-          }}
-        >
-
-          <FaShoppingCart />
-
-          <span>{count}</span>
-
-        </Link>
-
-
-        {token ? (
-
-          <button onClick={logout}>
-            Logout
-          </button>
-
-        ) : (
-
-          <Link to="/login">
-            Login
-          </Link>
-
-        )}
-
-      </div>
-
-    </div>
-
+    </nav>
   );
-
 }
 
 export default Navbar;

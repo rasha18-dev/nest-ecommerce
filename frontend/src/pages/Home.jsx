@@ -1,21 +1,19 @@
+import Hero from '../components/Hero';
+import Categories from '../components/Categories';
+import FeaturedProducts from '../components/FeaturedProducts';
+import Newsletter from '../components/Newsletter';
+import Footer from '../components/Footer';
+
 function Home() {
-
   return (
-
-    <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center">
-
-      <h1 className="text-4xl font-bold mb-4">
-        Home Page
-      </h1>
-
-      <p className="text-lg text-gray-600">
-        Welcome to my shop
-      </p>
-
+    <div className="min-h-screen">
+      <Hero />
+      <Categories />
+      <FeaturedProducts />
+      <Newsletter />
+      <Footer />
     </div>
-
   );
-
 }
 
-export default Home;
+export default Home;
