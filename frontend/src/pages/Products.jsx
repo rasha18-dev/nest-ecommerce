@@ -43,11 +43,49 @@ function Products() {
       return 0; // Latest/Default
     });
 
-  const addCart = (id) => {
-    const product = SAMPLE_PRODUCTS.find(p => p.id === id);
-    toast.success(`${product.name} added to cart!`);
-  };
+  const addCart = async (id) => {
 
+  const user = JSON.parse(
+    localStorage.getItem("user")
+  );
+
+  if (!user) {
+    toast.error("Login first");
+    return;
+  }
+
+  try {
+
+    await fetch(
+      "http://localhost:3001/cart",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          user_id: user.id,
+          product_id: id,
+        }),
+      }
+    );
+
+    const product =
+      SAMPLE_PRODUCTS.find(
+        p => p.id === id
+      );
+
+    toast.success(
+      product.name + " added to cart"
+    );
+
+  } catch (err) {
+
+    toast.error("Cart error");
+
+  }
+
+};
   return (
     <div className="bg-white min-h-screen">
       {/* Premium Gradient Header */}
@@ -167,4 +205,4 @@ function Products() {
 
 
 export default Products;
-
+
